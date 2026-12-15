@@ -1303,6 +1303,11 @@ fn get_api_server_(api: String, custom: String) -> String {
     if !api.is_empty() {
         return api.to_owned();
     }
+    // PPA Service: the open source server has no API service, so never guess one from the
+    // built-in server name; only a server typed in by the user can imply it.
+    if custom.is_empty() {
+        return "".to_owned();
+    }
     let s0 = get_custom_rendezvous_server(custom);
     if !s0.is_empty() {
         let s = crate::increase_port(&s0, -2);
@@ -2515,7 +2520,25 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+/// PPA Service: the customer package ships this marker next to the executable and only
+/// receives connections; the technician package does not have it.
+const CUSTOMER_ONLY_MARKER: &str = "solo-assistenza.txt";
+
+fn load_customer_only_mode() {
+    let is_customer = std::env::current_exe()
+        .ok()
+        .and_then(|x| x.parent().map(|x| x.join(CUSTOMER_ONLY_MARKER).is_file()))
+        .unwrap_or(false);
+    if is_customer {
+        config::HARD_SETTINGS
+            .write()
+            .unwrap()
+            .insert("conn-type".to_owned(), "incoming".to_owned());
+    }
+}
+
 pub fn load_custom_client() {
+    load_customer_only_mode();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
