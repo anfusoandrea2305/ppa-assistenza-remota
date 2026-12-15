@@ -29,6 +29,7 @@ native-windows-gui = {version = "1.0", default-features = false, features = ["an
 [package.metadata.winres]
 LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."
 ProductName = "PPA Service - Assistenza remota"
+CompanyName = "PPA Service S.A.S."
 OriginalFilename = "PPA-Service.exe"
 FileDescription = "PPA Service - Assistenza remota"
 #ProductVersion = ""

@@ -261,6 +261,7 @@ webrtc-sctp = { git = "https://github.com/rustdesk-org/webrtc", rev = "49c89bd8d
 [package.metadata.winres]
 LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."
 ProductName = "PPA Service - Assistenza remota"
+CompanyName = "PPA Service S.A.S."
 FileDescription = "PPA Service - Assistenza remota"
 OriginalFilename = "PPA-Service.exe"
 
